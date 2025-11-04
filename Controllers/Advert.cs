@@ -13,7 +13,7 @@ using System;
 namespace WebAdvert.Api.Controllers
 {
     [ApiController]
-    [Route("adverts/v1")]
+    [Route("api/adverts/v1")]
     public class Advert : ControllerBase
     {
         private readonly IAdvertStorageService _advertStorageService;
@@ -31,7 +31,7 @@ namespace WebAdvert.Api.Controllers
 
 
         [HttpPost]
-        [Route("Create")]
+        [Route("create")]
         [ProducesResponseType(400)]
         [ProducesResponseType(200, Type = typeof(CreateAdvertResponse))]
         public async Task<IActionResult> Create(AdvertModel model)
@@ -59,7 +59,7 @@ namespace WebAdvert.Api.Controllers
         }
 
         [HttpPut]
-        [Route("Confirm")]
+        [Route("confirm")]
         [ProducesResponseType(404)]
         [ProducesResponseType(200)]
         public async Task<IActionResult> Confirm(ConfirmAdvertModel model)
@@ -181,7 +181,7 @@ namespace WebAdvert.Api.Controllers
         }
 
         [HttpDelete]
-        [Route("Delete")]
+        [Route("delete")]
         [ProducesResponseType(404)]
         [ProducesResponseType(200)]
         public async Task<IActionResult> Delete(string id)
